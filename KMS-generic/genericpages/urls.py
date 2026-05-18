@@ -6,4 +6,5 @@ urlpatterns = [
     # url(r'^index', views.index, name='index'),
     url(r'^genericpages', views.genericpages, name='genericpages'),
     url('^$', views.landingpage, name='landingpage'),
+    url(r'^api/chat', views.chat_api, name="chat_api"),
 ]

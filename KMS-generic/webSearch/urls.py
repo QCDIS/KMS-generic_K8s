@@ -7,4 +7,5 @@ urlpatterns = [
     re_path(r'^genericsearch', views.genericsearch, name='genericsearch'),
     re_path(r'^addToBasket', views.addToBasket, name='addToBasket'),
     re_path(r'^downloadCart', views.downloadCart, name='downloadCart'),
+    re_path(r'^api/chat', views.chat_api, name="chat_api"),
 ]

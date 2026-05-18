@@ -115,7 +115,38 @@
                         </li>
                     </ul>
                     <ul class="nav-right">
-                        <li class="header-notification">
+
+                        <li class="header-action">
+                            <a href="https://chat.envri.eu/" class="btn" role="button"
+                                target="_blank" rel="noopener noreferrer"
+                                style="margin-right:12px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            Try &quot;AI Environmental Expert&quot;
+                            <i class="ti-new-window" aria-hidden="true" style="opacity:1.0;"></i>
+                            </a>
+                            <!-- User button will be added -->
+                            <!-- <a href="#!" class="user-link" aria-label="User">
+                                <i class="ti-user" aria-hidden="true" style="margin-right:6px;"></i>
+                                <span>User</span>
+                                </a> -->
+                        </li>
+
+                        <li class="user-profile header-notification">
+                            <a href="#!" class="user-link" aria-label="User">
+                                <i class="ti-user" aria-hidden="true" style="margin-right:6px;"></i>
+                                <span>User</span>
+                            </a>
+                            <ul class="show-notification profile-notification">
+                                <!-- <li><a href="https://envri-fair.lab.uvalight.net/OntoWiki/index.php" target="_blank"><i
+                                        class="ti-check-box"></i> Ontowiki </a></li> -->
+                                <!-- <li><a href="https://envri-fair.github.io/knowledge-base-ui/" target="_blank"><i
+                                        class="ti-check-box"></i> FAIR Gap Analysis </a></li> -->
+                                <li><a href="/search/accounts/login/" target="_blank"><i class="ti-user"></i> Login </a></li>
+                                <li><a href="/search/accounts/register/" target="_blank"><i class="ti-write"></i> Register </a></li>
+
+                            </ul>
+                        </li>
+                        <!-- <li class="header-notification">
                             <a href="#!">
                                 <i class="ti-shopping-cart" style="font-size:15pt; "></i>
                                 <span style="display: inline-block;font-size:10pt;font-weight:bold;"> <sup><span
@@ -131,7 +162,7 @@
                                     </a>
                                 </li>
                             </ul>
-                        </li>
+                        </li> -->
                     </ul>
                 </div>
             </div>
@@ -174,7 +205,7 @@
                             </li>
                             <li class="">
                                 <a href="../dataset_elastic/genericsearch?term={{ searchTerm }}&page=1">
-                                    <span class="pcoded-micon"><i class="ti-ruler-pencil"></i></span>
+                                    <span class="pcoded-micon"><i class="ti-bar-chart"></i></span>
                                     <span class="pcoded-mtext" data-i18n="nav.dash.main">Datasets</span>
                                     <span class="pcoded-mcaret"></span>
                                 </a>
@@ -188,7 +219,7 @@
                             </li>
                             <li class="">
                                 <a href="../notebookSearch/genericsearch?term={{ searchTerm }}&page=1">
-                                    <span class="pcoded-micon"><i class="ti-package"></i></span>
+                                    <span class="pcoded-micon"><i class="ti-desktop"></i></span>
                                     <span class="pcoded-mtext" data-i18n="nav.dash.main">Notebooks</span>
                                     <span class="pcoded-mcaret"></span>
                                 </a>
@@ -267,6 +298,12 @@
                                                 </div>
                                                 <div class="card-block">
                                                     <div style="display:inline-block; text-align:left; padding-right:20px;">
+                                                        
+                                                        <a href="" target="_blank">
+                                                            <span style="width:200px; display:inline-block;"><b>Nafis Tanveer Islam</b> </span>(University
+                                                            of Amsterdam)
+                                                        </a>
+                                                        <br>
                                                         <a href="https://siamakfarshidi.nl/" target="_blank">
                                                             <span style="width:200px; display:inline-block;"><b>Siamak Farshidi</b> </span>(University
                                                             of Amsterdam)
@@ -561,13 +598,13 @@ function modifyCart(data) {
         icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-world"></i>';
       }
       else if(data['type']=='Datasets'){
-        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-ruler-pencil"></i>';
+        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-bar-chart"></i>';
       }
       else if(data['type']=='WebAPIs'){
         icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-control-shuffle"></i>';
       }
       else if(data['type']=='Notebooks'){
-        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-package"></i>';
+        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-desktop"></i>';
       }
       li.innerHTML= '<div class="media">'+
                         icon+

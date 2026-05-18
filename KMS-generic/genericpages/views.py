@@ -2,15 +2,65 @@ import json
 import os
 
 from django.shortcuts import render
+import requests
 from elasticsearch import Elasticsearch
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
 
-elasticsearch_url = os.environ['ELASTICSEARCH_URL']
+
+# elasticsearch_url = os.environ['ELASTICSEARCH_URL']
+# elasticsearch_username = os.environ.get('ELASTICSEARCH_USERNAME')
+# elasticsearch_password = os.environ.get('ELASTICSEARCH_PASSWORD')
+# base_path = os.environ.get('BASE_PATH').strip()
+base_path = "search"
+# # Create your views here.
+# es = Elasticsearch(elasticsearch_url, http_auth=[elasticsearch_username, elasticsearch_password])
+
+print("You are at the main view page .........")
+
+
+elasticsearch_host = os.environ.get('ELASTICSEARCH_HOST')
 elasticsearch_username = os.environ.get('ELASTICSEARCH_USERNAME')
 elasticsearch_password = os.environ.get('ELASTICSEARCH_PASSWORD')
-base_path = os.environ.get('BASE_PATH').strip()
 
-# Create your views here.
-es = Elasticsearch(elasticsearch_url, http_auth=[elasticsearch_username, elasticsearch_password])
+es = Elasticsearch(
+elasticsearch_host,
+http_auth=(elasticsearch_username, elasticsearch_password),
+verify_certs=False)
+#ca_certs="/home/ubuntu/Development/test/indexer/web_indexers/http_ca.crt")
+
+
+# Check if the connection is successful by pinging the ES instance
+if es.ping():
+    print("Connected to Elasticsearch")
+else:
+    print("Could not connect to Elasticsearch")
+    #verify_certs=False
+    print("Printing ping and information*****", es.ping())
+    print(es.info())
+##################################################################################
+# Nafis Updated Elastic
+# elasticsearch_username = "elastic"
+# #os.environ.get('ELASTICSEARCH_USERNAME')
+# elasticsearch_password = "3g53NNL+Xusi3yzEV+Od"
+# #os.environ.get('ELASTICSEARCH_PASSWORD')
+# if elasticsearch_username and elasticsearch_password:
+#     http_auth = [elasticsearch_username, elasticsearch_password]
+# else:
+#     http_auth = None
+
+# es = Elasticsearch([{'host': 'localhost', 'port': 9200, "scheme": "https"}], http_auth=http_auth, ca_certs="/home/ubuntu/Development/test/indexer/web_indexers/http_ca.crt")
+
+# print("Printing ping and information*****", es.ping())
+# print(es.info())
+###################################################################################
+
+
+#################################################################################### NEW ES ####################################################################################
+
+
+###################################################################################
+
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -25,6 +75,41 @@ def mergeList(first_list, second_list):
     resulting_list.extend(x for x in second_list if x not in resulting_list)
     return resulting_list
 
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+@require_POST
+def chat_api(request):
+    try:
+        # curl "http://145.100.135.40:5000/chat/Seadatanet-Dataset"
+        #message = (request.POST.get("message") or "").strip()
+
+        if request.content_type and 'application/json' in request.content_type.lower():
+            try:
+                payload = json.loads((request.body or b'').decode('utf-8') or '{}')
+            except json.JSONDecodeError:
+                payload = {}
+            message = (payload.get("message") or "").strip()
+        else:
+            message = (request.POST.get("message") or "").strip()
+        
+
+        print("Value of message is ", message)
+        summary = "I could not find an appropriate response for you"
+        summary_url = os.environ.get('CHAT_URL') + message
+        print("summary URL", summary_url)
+        response = requests.get(summary_url)
+        # curl "http://145.100.135.40:5000/summary/hello-world"
+        if response.status_code == 200:
+            summary = response.json()
+
+        else:
+            print('Error:', response.status_code)
+
+        return JsonResponse({"reply": summary['summary']})
+
+    except Exception as e:
+        return JsonResponse({"error": "Chat failed", "message": str(e)}, status=502)
 
 # ---------------------------------------------------------------------------------------------------------------------
 
@@ -54,13 +139,15 @@ def genericpages(request):
         id, dataset_nodes1, dataset_edges1, numHits1 = graphV_dataset(100, term)
         id, dataset_nodes2, dataset_edges2, numHits2 = graphV_webSearch(id, term)
         id, dataset_nodes3, dataset_edges3, numHits3 = graphV_webAPI(id, term)
+        id, dataset_nodes4, dataset_edges4, numHits4 = graphV_notebookSearch(id, term)
 
-        sum = (numHits1 + numHits2 + numHits3) + 1
+        sum = (numHits1 + numHits2 + numHits3 + numHits4) + 1
 
         dataPoints = [
             {'y': numHits2 / sum * 100, 'label': 'Webpages'},
             {'y': numHits1 / sum * 100, 'label': 'Dataset'},
-            {'y': numHits3 / sum * 100, 'label': 'Web APIs'}
+            {'y': numHits3 / sum * 100, 'label': 'Web APIs'},
+            {'y': numHits4 / sum * 100, 'label': 'Notebooks'}
         ]
 
         return render(request, 'pieChart.html', {
@@ -71,6 +158,7 @@ def genericpages(request):
         })
     # ----------------------------------------------
     elif page == "graphV":
+        print("You are inside graphVisualization ...")
         try:
             Query["label"] = "Query: " + term
             id, dataset_nodes1, dataset_edges1, numHits1 = graphV_dataset(100, term)
@@ -82,7 +170,7 @@ def genericpages(request):
 
             dataset_nodes = mergeList(dataset_nodes3, dataset_nodes4)
             dataset_edges = mergeList(dataset_edges3, dataset_edges4)
-
+            print("Printing base path", base_path)
             return render(request, 'graphV.html', {
                 "dataset_nodes": json.dumps(dataset_nodes),
                 "dataset_edges": json.dumps(dataset_edges),
@@ -315,7 +403,7 @@ ResearchInfrastructures = {
         'label': 'Multi-domain',
         'title': 'Integrated Carbon Observation System',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/ICOS.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/ICOS.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 20,
         'color': {
@@ -329,7 +417,7 @@ ResearchInfrastructures = {
         'label': 'Marine',
         'title': 'Pan-European infrastructure for ocean and marine data management',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/SeaDataNet.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/SeaDataNet.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -343,7 +431,7 @@ ResearchInfrastructures = {
         'label': 'Multi-domain',
         'title': 'An e-Infrastructure for basic research on biodiversity and ecosystems',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/LifeWatchERIC.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/LifeWatchERIC.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -357,7 +445,7 @@ ResearchInfrastructures = {
         'label': 'Terrestrial ecosystem / Biodiversity',
         'title': 'Analysis and Experimentation on Ecosystems',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/anaee.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/anaee.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -371,7 +459,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'The Aerosol, Clouds and Trace Gases Research Infrastructure',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/actris.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/actris.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -385,7 +473,7 @@ ResearchInfrastructures = {
         'label': 'Marine / Freshwater',
         'title': 'EU network of mesocosms facilities for research on marine and freshwater',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/AQUACOSM.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/AQUACOSM.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 40,
         'color': {
@@ -399,7 +487,7 @@ ResearchInfrastructures = {
         'label': 'Atmosphere',
         'title': 'Atmospheric dynamics Research InfraStructure in Europe',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/arise.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/arise.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -413,7 +501,7 @@ ResearchInfrastructures = {
         'label': 'River / Marine',
         'title': 'Preparatory Phase For The Paneuropean Research Infrastructure',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/DANUBIUS-RI.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/DANUBIUS-RI.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 40,
         'color': {
@@ -427,7 +515,7 @@ ResearchInfrastructures = {
         'label': 'Terrestrial ecosystem / Biodiversity',
         'title': 'Distributed System of Scientific Collections',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/Dissco.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/Dissco.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -441,7 +529,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'EISCAT Scientific Association',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EISCAT3D.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EISCAT3D.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 20,
         'color': {
@@ -455,7 +543,7 @@ ResearchInfrastructures = {
         'label': 'Biodiversity / Ecosystems',
         'title': 'Long-Term Ecosystem Research in Europe',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/elterRI.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/elterRI.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 20,
         'color': {
@@ -469,7 +557,7 @@ ResearchInfrastructures = {
         'label': 'Marine / Biodiversity',
         'title': 'Long-Term Ecosystem Research in Europe',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EMBRC.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EMBRC.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -483,7 +571,7 @@ ResearchInfrastructures = {
         'label': 'Multi-domain',
         'title': 'European Multidisciplinary Seafloor and water column Observatory',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EMSOERIC.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EMSOERIC.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -497,7 +585,7 @@ ResearchInfrastructures = {
         'label': 'Terrestrial Ecosystem',
         'title': 'European Infrastructure for Plant Phenotyping',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EMPHASIS.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EMPHASIS.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 12,
         'color': {
@@ -511,7 +599,7 @@ ResearchInfrastructures = {
         'label': 'Solid Earth Science',
         'title': 'European Plate Observing System',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EPOS.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EPOS.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 25,
         'color': {
@@ -525,7 +613,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'The EUropean Facility for Airborne Research',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EUFAR.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EUFAR.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -539,7 +627,7 @@ ResearchInfrastructures = {
         'label': 'Marine',
         'title': 'European Research Infrastructure Consortium for observing the Ocean',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/euroArgo.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/euroArgo.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 40,
         'color': {
@@ -553,7 +641,7 @@ ResearchInfrastructures = {
         'label': 'Marine',
         'title': 'An alliance of European marine research infrastructure to meet the evolving needs of the research and industrial communities',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/Eurofleets.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/Eurofleets.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 20,
         'color': {
@@ -567,7 +655,7 @@ ResearchInfrastructures = {
         'label': 'Marine',
         'title': 'European Global Ocean Observing System',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EuroGOOS.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EuroGOOS.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -581,7 +669,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'Integration of European Simulation Chambers for Investigating Atmospheric Processes',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/EUROCHAMP.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/EUROCHAMP.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -595,7 +683,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'Integrated access to balloon-borne platforms for innovative research and technology',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/HEMERA.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/HEMERA.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 40,
         'color': {
@@ -609,7 +697,7 @@ ResearchInfrastructures = {
         'label': 'Atmospheric',
         'title': 'In Service Aircraft for a Global Observing System',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/IAGOSERI.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/IAGOSERI.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 20,
         'color': {
@@ -623,7 +711,7 @@ ResearchInfrastructures = {
         'label': 'Terrestrial Ecosystem',
         'title': 'Building Capacity For Environmental Research And Monitoring In Arctic And Neighbouring Alpine And Forest Areas',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/INTERACT.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/INTERACT.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -637,7 +725,7 @@ ResearchInfrastructures = {
         'label': 'Multi-domain',
         'title': 'Infrastructure For The European Network For Earth System Modelling Enes',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/ISENES.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/ISENES.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -651,7 +739,7 @@ ResearchInfrastructures = {
         'label': 'Marine',
         'title': 'The European Integrated Infrastructure For In Situ Coastal Observation',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/JERICO.jpg",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/JERICO.jpg",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 30,
         'color': {
@@ -665,7 +753,7 @@ ResearchInfrastructures = {
         'label': 'Multi-domain',
         'title': 'Svalbard integrated Earth observing system',
         'shape': 'image',
-        'image': f"{base_path}/static/images/ENVRI-Collection/RIs-graph/sios.png",
+        'image': f"/{base_path}/static/images/ENVRI-Collection/RIs-graph/sios.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -679,7 +767,7 @@ ResearchInfrastructures = {
         'label': 'Knowledge Base',
         'title': 'Multi-domain',
         'shape': 'image',
-        'image': f"{base_path}/static/images/knowledge_base_icon.png",
+        'image': f"/{base_path}/static/images/knowledge_base_icon.png",
         'imagePadding': {'left': 2, 'top': 2, 'right': 2, 'bottom': 2},
         'size': 35,
         'color': {
@@ -714,7 +802,8 @@ def createNode(id, caption, url, tooltip, img, size=12):
             tool = tool + " . " + t
         else:
             tool = t
-
+    if tool is None:
+        tool = ""
     newNode = {
         'id': id,
         'url': url.replace('json', ''),
@@ -764,8 +853,12 @@ def graphV_dataset(id, searchValue):
         },
     }
 
+
+    
+
     result = es.search(index="dataset", body=query_body)
     numHits = result['hits']['total']['value']
+    print("number of hits", numHits)
 
     lstDataset = {}
     lstAddedRIs = []
@@ -781,14 +874,14 @@ def graphV_dataset(id, searchValue):
         caption = result['description']
         tooltip = result['title']
         id = id + 1
-        img = f"{base_path}/static/images/dataset.png"
-
+        img = f"/{base_path}/static/images/dataset.png"
+        #print("Printing an image path", img)
         if RI not in lstAddedRIs:
             lstAddedRIs.append(RI)
             nodes.append(ResearchInfrastructures[RI])
             edges.append(createEdge(Query['id'], ResearchInfrastructures[RI]['id']))
             nodes.append(createNode(id, ['Datasets'], ResearchInfrastructures[RI]['url'], ['Datasets'],
-                                    f"{base_path}/static/images/datasetCollectionlogo.png", 30))
+                                    f"/{base_path}/static/images/datasetCollectionlogo.png", 30))
             lstDataset[RI] = id
             edges.append(createEdge(ResearchInfrastructures[RI]['id'], lstDataset[RI]))
             id = id + 1
@@ -839,14 +932,14 @@ def graphV_webSearch(id, searchValue):
         caption = result['title']
         tooltip = result['pageContetnts']
         id = id + 1
-        img = f"{base_path}/static/images/webpageslogo.png"
+        img = f"/{base_path}/static/images/webpageslogo.png"
 
         if RI not in lstAddedRIs:
             lstAddedRIs.append(RI)
             nodes.append(ResearchInfrastructures[RI])
             edges.append(createEdge(Query['id'], ResearchInfrastructures[RI]['id']))
             nodes.append(createNode(id, ['Webpages'], ResearchInfrastructures[RI]['url'], ['Webpages'],
-                                    f"{base_path}/static/images/websitelogo.png", 30))
+                                    f"/{base_path}/static/images/websitelogo.png", 30))
             lstWebpages[RI] = id
             edges.append(createEdge(ResearchInfrastructures[RI]['id'], lstWebpages[RI]))
             id = id + 1
@@ -893,14 +986,14 @@ def graphV_webAPI(id, searchValue):
         caption = result['name']
         tooltip = result['description']
         id = id + 1
-        img = f"{base_path}/static/images/webapilogo.jpg"
+        img = f"/{base_path}/static/images/webapilogo.jpg"
 
         if RI not in lstAddedRIs:
             lstAddedRIs.append(RI)
             nodes.append(ResearchInfrastructures[RI])
             edges.append(createEdge(Query['id'], ResearchInfrastructures[RI]['id']))
             nodes.append(createNode(id, ['Web API'], ResearchInfrastructures[RI]['url'], ['Web API'],
-                                    f"{base_path}/static/images/WebAPIsLogo.png", 30))
+                                    f"/{base_path}/static/images/WebAPIsLogo.png", 30))
             lstWebAPIs[RI] = id
             edges.append(createEdge(ResearchInfrastructures[RI]['id'], lstWebAPIs[RI]))
             id = id + 1
@@ -910,6 +1003,61 @@ def graphV_webAPI(id, searchValue):
 
     return id, nodes, edges, numHits
 
+# ---------------------------------------------------------------------------------------------------------------------
+def graphV_notebookSearch(id, searchValue):
+    user_request = "some_param"
+    query_body = {
+        "from": 0,
+        "size": 100,
+        "query": {
+            "bool": {
+                "must": {
+                    "multi_match": {
+                        "query": searchValue,
+                        "fields": ["name", "description"],
+                        "type": "best_fields",
+                        "minimum_should_match": "50%"
+                    }
+                },
+            }
+        },
+    }
+
+    result = es.search(index="notebooks", body=query_body)
+    numHits = result['hits']['total']['value']
+    #print("Notebook results", result)
+    lstWebAPIs = {}
+    lstAddedRIs = []
+    nodes = []
+    edges = []
+    nodes.append(Query)
+
+    for searchResult in result['hits']['hits']:
+        result = searchResult['_source']
+        RI = detectRI(result['html_url'])
+        url = result['html_url'][0]
+        caption = result['name']
+        tooltip = result['description']
+        print("Printing tooltip", tooltip)
+        id = id + 1
+        img = f"/{base_path}/static/images/webapilogo.jpg"
+
+        if RI not in lstAddedRIs:
+            lstAddedRIs.append(RI)
+            nodes.append(ResearchInfrastructures[RI])
+            edges.append(createEdge(Query['id'], ResearchInfrastructures[RI]['id']))
+            nodes.append(createNode(id, ['Notebooks'], ResearchInfrastructures[RI]['url'], ['Notebooks'],
+                                    f"/{base_path}/static/images/WebAPIsLogo.png", 30))
+            lstWebAPIs[RI] = id
+            edges.append(createEdge(ResearchInfrastructures[RI]['id'], lstWebAPIs[RI]))
+            id = id + 1
+
+        if tooltip is None:
+            continue
+        nodes.append(createNode(id, caption, url, tooltip, img))
+        edges.append(createEdge(lstWebAPIs[RI], id))
+
+    return id, nodes, edges, numHits
 
 # -----------------------------------------------------------------------------------------------------------------------
 def getAllfunctionList(request):

@@ -1,0 +1,48 @@
+#FROM python:3.10-alpine
+FROM python:3.10-slim
+# Create and set the working directory
+COPY ./KMS-generic ./KMS-generic
+WORKDIR /KMS-generic
+
+
+
+#### ENV ####
+RUN echo "Setting Environment Variables"
+ENV DEBUG=True
+ENV ELASTICSEARCH_HOST="https://lifewatch.lab.uvalight.net/es-nafis/"
+ENV ELASTICSEARCH_USERNAME="elastic"
+ENV ELASTICSEARCH_PASSWORD="otwVzERILUVxDb090WBJoh56WTFFT8cT"
+ENV GITHUB_API_TOKEN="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"
+ENV DATA_DIR="/home/ubuntu/test/datasetindexer/dataset_indexers/app/data"
+ENV KAGGLE_USERNAME="pial08"
+ENV KAGGLE_KEY="333826558532bcb3c3cf521dcd886195"
+ 
+ENV SEARCHAPI_PORT=30090
+ENV SEARCHAPI_DOMAIN='http://145.100.135.13:'
+
+
+# Update apk and install required libraries
+RUN apk update && \
+    apk add --no-cache enchant2-dev g++ gcc libc-dev openblas-dev make musl-dev
+
+# Install Python dependencies
+RUN pip install --upgrade pip setuptools wheel && \
+    pip install -r requirements.txt
+
+# Download Spacy models
+RUN python -m spacy download en_core_web_sm && \
+    python -m spacy download en_core_web_md
+
+
+# Expose port 8000 for the Django application
+EXPOSE 8000
+
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+ENTRYPOINT [ "/bin/sh", "-c", "/entrypoint.sh" ]
+
+
+
+# Run the Django application on container startup
+#CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+#gunicorn --worker-tmp-dir /dev/shm app.wsgi:application --bind "0.0.0.0:${APP_PORT}"

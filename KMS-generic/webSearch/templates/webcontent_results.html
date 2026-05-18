@@ -58,7 +58,12 @@
 		   if it's not present, don't show loader */
 		.no-js #canvas1 { display: none;  }
 		.js #canvas1 { display: block; position: absolute; left: 100px; top: 0; }
+
+
+        
 	</style>
+
+    
 
 </head>
 
@@ -125,20 +130,61 @@
                         </li>
                     </ul>
                     <ul class="nav-right">
-                        <li class="header-notification">
-                            <a href="#!">
-                                <i style="font-size:15pt; " class="ti-shopping-cart"></i>
-                                <span style="display: inline-block;font-size:10pt;font-weight:bold;"> <sup><span id="MyCartCount" >100</span></sup>  </span>
+                    <!-- New EnvChat button -->
+                    <li class="header-action">
+                        <a href="https://chat.envri.eu/" class="btn" role="button"
+                            target="_blank" rel="noopener noreferrer"
+                            style="margin-right:12px; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+                            <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                            Try &quot;AI Environmental Expert&quot;
+                            <i class="ti-new-window" aria-hidden="true" style="opacity:1.0;"></i>
+
+                        </a>
+                        
+                        <!-- User button will be added -->
+                        <!-- <a href="#!" class="user-link" aria-label="User">
+                              <i class="ti-user" aria-hidden="true" style="margin-right:6px;"></i>
+                              <span>User</span>
+                        </a> -->
+                    
+                    </li>
+                    <!-- Testing to add login and register (working) -->
+                    <li class="user-profile header-notification">
+                        <a href="#!" class="user-link" aria-label="User">
+                            <i class="ti-user" aria-hidden="true" style="margin-right:6px;"></i>
+                            <span>User</span>
+                        </a>
+                        <ul class="show-notification profile-notification">
+                            <!-- <li><a href="https://envri-fair.lab.uvalight.net/OntoWiki/index.php" target="_blank"><i
+                                    class="ti-check-box"></i> Ontowiki </a></li> -->
+                            <!-- <li><a href="https://envri-fair.github.io/knowledge-base-ui/" target="_blank"><i
+                                    class="ti-check-box"></i> FAIR Gap Analysis </a></li> -->
+                            <li><a href="/search/accounts/login/" target="_blank"><i class="ti-user"></i> Login </a></li>
+                            <li><a href="/search/accounts/register/" target="_blank"><i class="ti-write"></i> Register </a></li>
+
+                        </ul>
+                    </li>
+                    <!-- Removed cart -->
+                    <!-- <li class="header-notification">
+                        <a href="#!">
+                        <i style="font-size:15pt;" class="ti-shopping-cart"></i>
+                        <span style="display: inline-block;font-size:10pt;font-weight:bold;">
+                            <sup><span id="MyCartCount">100</span></sup>
+                        </span>
+                        </a>
+                        <ul class="show-notification" id="MyCart">
+                        <li>
+                            <a href="#" onclick="">
+                            <h6 style="color:rgb(8, 8, 8);">
+                                <span class="btn btn-primary btn-icon" style="font-size:15pt; padding:0px; padding-top:4px; padding-left:2px; height:30px;width:30px; text-align:center; margin-right:5px; margin-left:-10px;">
+                                <i class="ti-cloud-down"></i>
+                                </span>
+                                My Basket
+                            </h6>
                             </a>
-                            <ul class="show-notification" id="MyCart">
-                                <li>
-                                    <a href="#" onclick="">
-                                        <h6 style="color:blue;"><span class="btn btn-primary btn-icon" style="font-size:15pt; padding:0px; padding-top:4px; padding-left:2px; height:30px;width:30px; text-align:center; margin-right:5px; margin-left:-10px;"><i  class="ti-cloud-down"></i></span>
-                                        My Basket</h6>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
+                        </li> -->
+                        </ul>
+                    </li>
                     </ul>
                 </div>
             </div>
@@ -159,7 +205,7 @@
                         <div>
                           <ul class="pcoded-item pcoded-left-item">
                             <li class="pcoded">
-                              <a href="#" onclick="goToENVRIHUB();">
+                              <a href="https://envri-hub.staging.envri.eu/">
                                 <span class="pcoded-micon"><i class="ti-star"></i><b>D</b></span>
                                 <span class="pcoded-mtext" data-i18n="nav.dash.main">ENVRI-HUB</span>
                                 <span class="pcoded-mcaret"></span>
@@ -304,7 +350,7 @@
                             </li>
                             <li class="">
                                 <a href="../dataset_elastic/genericsearch?term={{ searchTerm }}&page=1"  >
-                                    <span class="pcoded-micon"><i class="ti-ruler-pencil"></i></span>
+                                    <span class="pcoded-micon"><i class="ti-bar-chart"></i></span>
                                     <span class="pcoded-mtext"  data-i18n="nav.dash.main">Datasets</span>
                                     <span class="pcoded-mcaret"></span>
                                 </a>
@@ -318,7 +364,7 @@
                             </li>
                             <li class="">
                                 <a href="../notebookSearch/genericsearch?term={{ searchTerm }}&page=1" >
-                                    <span class="pcoded-micon"><i class="ti-package"></i></span>
+                                    <span class="pcoded-micon"><i class="ti-desktop"></i></span>
                                     <span class="pcoded-mtext"  data-i18n="nav.dash.main">Notebooks</span>
                                     <span class="pcoded-mcaret"></span>
                                 </a>
@@ -395,6 +441,58 @@
                                 <a style="color:blue;font-size:xx-small;" href="#" onclick="sendFeedback('webpages', '{{searchTerm}}', 'guestUser');"> (Feedback)</a>
                                 <br>
                                 <br>
+
+                                <!-- AI summary card (server-rendered) -->
+                                <div class="card" id="ai-summary-card" style="margin-top:10px;">
+                                    <div class="card-header" style="padding:10px 14px;">
+                                        <div class="ai-header" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                                            <!-- Powered by + logo pill -->
+                                            <span class="powered-pill" style="
+                                            display:inline-flex; align-items:center; gap:8px;
+                                            padding:6px 10px; border:1px solid #e6e6e6; border-radius:999px;
+                                            background:#fafafa;">
+                                            <span style="font-size:.85rem; font-weight:600; color:#666;">Powered by</span>
+                                            <img
+                                                src="{% static 'images/gpt-5.jpg' %}"
+                                                alt="GPT-5"
+                                                class="model-logo"
+                                                width="85" height="60"
+                                                style="display:inline-block; vertical-align:middle; border-radius:6px;"
+                                            />
+                                            </span>
+
+                                            <!-- Fancy headline -->
+                                            <h5 class="m-b-10" style="margin:0; font-weight:700; letter-spacing:.2px;">
+                                            <span style="color:#444;">Generated Summary for</span>
+                                            <span class="fancy-term" style="
+                                                background: linear-gradient(90deg, #6b8cff, #8a7dff, #64d6ff);
+                                                -webkit-background-clip: text; background-clip: text; color: transparent;
+                                                text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;">
+                                                “{{ searchTerm }}”
+                                            </span>
+                                            </h5>
+                                        </div>
+                                        </div>
+                                    <div class="card-block">
+                                        <!-- Hide spinner if summary is present -->
+                                        <div id="ai-summary-loading" style="{% if summary %}display:none;{% endif %}">
+                                        <i class="fa fa-spinner fa-spin"></i> Summarizing…
+                                        </div>
+
+                                        <!-- Show summary only when present -->
+                                        <p id="ai-summary-text" style="{% if summary %}{% else %}display:none;{% endif %}">
+                                        {{ summary }}
+                                        </p>
+
+                                        <!-- Optional: error/empty state -->
+                                        {% if not summary %}
+                                        <div id="ai-summary-error" class="text-muted">No summary available.</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+
+
+
                                 {%for resultItem in results %}
 
                                     <div class="page-body">
@@ -563,8 +661,8 @@
                                                                 <img src="{% static 'images/ENVRI-Collection/RIs/KB.png' %}" style="width:30px" />
                                                                 {% endif %}
                                                             </a>
-                                                                <a href="#" onclick="modifyBasket('add','Webpages','{%for title in resultItem.title %}{{ title }} {% endfor %}', '{{ resultItem.url.0 }}', 'id');">
-                                                                    <img src="{% static 'images/addToBasket.png' %}" style="width:25px; right:0px;position: absolute;margin-right:20px;" /> </a>
+                                                                <!-- <a href="#" onclick="modifyBasket('add','Webpages','{%for title in resultItem.title %}{{ title }} {% endfor %}', '{{ resultItem.url.0 }}', 'id');">
+                                                                    <img src="{% static 'images/addToBasket.png' %}" style="width:25px; right:0px;position: absolute;margin-right:20px;" /> </a> -->
 
                                                             </li>
                                                         </ul>
@@ -598,6 +696,259 @@
         </div>
     </div>
 </div>
+
+
+<!-- Floating Chat Widget -->
+
+<!-- <div id="chat-widget" aria-live="polite">
+  <button id="chat-toggle" class="chat-fab" aria-label="Open chat">
+    <i class="ti-comments"></i>
+  </button>
+
+        <div id="chat-panel" class="chat-panel" aria-expanded="false">
+            <div class="chat-header" style="display:flex; align-items:center; justify-content:space-between;">
+        <div class="chat-left" style="display:flex; align-items:center; gap:8px;">
+            <i class="ti-user" aria-hidden="true"></i>
+
+            <a href="https://chat-envri.qcdis.org/"
+            class="chat-ad"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Open Assistant"
+            style="display:inline-flex; align-items:center; gap:6px; padding:6px 10px;
+                    border:1px solid #e6e6e6; border-radius:999px; background:#fafafa; text-decoration:none;">
+            <span class="chat-ad-text" style="font-weight:600; color:#444;">Environmental Expert</span>
+            <i class="ti-new-window" aria-hidden="true" style="opacity:1.0;"></i>
+            </a>
+        </div>
+
+        <button id="chat-close" class="chat-close" aria-label="Close chat"
+                style="background:transparent; border:0; cursor:pointer; padding:6px;">
+            <i class="ti-close" aria-hidden="true"></i>
+        </button>
+        </div>
+
+
+    <div id="chat-body" class="chat-body"></div>
+    <form class="chat-footer" method="post" action="{% url 'webSearch:chat_api' %}">
+      {% csrf_token %}
+      <input id="chat-input" type="text" name="message" class="form-control" placeholder="Type a message…">
+      <button id="chat-send" class="btn btn-primary">Send</button>
+    </form>
+  </div>
+</div> -->
+
+<div id="chat-widget" aria-live="polite">
+  <button id="chat-toggle" class="chat-fab" aria-label="Open chat">
+    <i class="ti-comments"></i>
+  </button>
+
+  <div id="chat-panel" class="chat-panel" aria-expanded="false">
+    <div class="chat-header">
+      <div>
+        <!-- <i class="ti-user"></i> Assistant -->
+        <a href="https://chat.envri.eu/"
+            class="chat-ad"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Open Assistant"
+            style="display:inline-flex; align-items:center; gap:6px; padding:6px 10px;
+                    border:1px solid #e6e6e6; border-radius:999px; background:#fafafa; text-decoration:none;">
+            <span class="chat-ad-text" style="font-weight:600; color:#444;">AI Environmental Expert</span>
+            <i class="ti-new-window" aria-hidden="true" style="opacity:1.0;"></i>
+            </a>
+    
+    </div>
+      <button id="chat-close" class="chat-close" aria-label="Close chat"><i class="ti-close"></i></button>
+    </div>
+
+    <div id="chat-body" class="chat-body"></div>
+    <form class="chat-footer" method="post" action="{% url 'webSearch:chat_api' %}"></form>
+        <div class="chat-footer">
+            <input id="chat-input" type="text" name="message" class="form-control" placeholder="Type a message…">
+            <button id="chat-send" class="btn btn-primary">Send</button>
+        </div>
+    </form>
+  </div>
+</div>
+
+    
+
+  </div>
+</div>
+
+<style>
+  /* Layout for header right side */
+  .chat-header {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .chat-actions {
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Ad pill */
+  .chat-ad {
+    display: inline-flex; align-items: center; gap: 8px;
+    text-decoration: none;
+    padding: 6px 10px; border-radius: 999px;
+    border: 1px solid #e6e6e6; background: #fafafa;
+  }
+  .chat-ad:hover { background: #f2f2f2; }
+  .chat-ad-tag {
+    font-size: 11px; font-weight: 700; color: #7a7a7a;
+    padding: 2px 6px; border-radius: 6px; background: #eee;
+    text-transform: uppercase; letter-spacing: .3px;
+  }
+  .chat-ad-text {
+    font-weight: 600; color: #444;
+  }
+
+  /* Optional: make the close icon align nicely */
+  .chat-close {
+    background: transparent; border: 0; cursor: pointer;
+    padding: 6px; line-height: 1;
+  }
+</style>
+
+<style>
+  /* keep outside theme stacking/overlays */
+  #chat-widget{
+    position: fixed; right: 18px; bottom: 18px;
+    z-index: 2147483647; /* above everything */
+    pointer-events: none; /* allow clicks only on children */
+  }
+  #chat-widget *{ pointer-events:auto; }
+
+  .chat-fab{
+    width:56px;height:56px;border-radius:50%;border:0;
+    background:#3f51b5;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.2);
+    display:flex;align-items:center;justify-content:center;font-size:20px;
+  }
+  .chat-panel{
+    width:330px;max-height:520px;background:#fff;border-radius:12px;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);overflow:hidden;display:none;flex-direction:column;
+  }
+  .chat-panel.open{ display:flex !important; }
+  .chat-header{ background:#3f51b5;color:#fff;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;}
+  .chat-close{ background:transparent;border:0;color:#fff;font-size:18px;}
+  .chat-body{ padding:12px;overflow-y:auto;height:360px;background:#fafafa;}
+  .chat-footer{ display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff;}
+  .chat-msg{ margin:6px 0;display:flex;}
+  .chat-bubble{ max-width:78%;padding:8px 10px;border-radius:12px;white-space:pre-wrap;word-wrap:break-word;}
+  .chat-bubble.user{ margin-left:auto;background:#e3f2fd;border:1px solid #bbdefb;}
+  .chat-bubble.assistant{ margin-right:auto;background:#fff;border:1px solid #e0e0e0;}
+  .chat-bubble.system{ margin:0 auto;background:#fffbe6;border:1px dashed #e0e0e0;color:#444;}
+  .chat-bubble.loading::after{ content:'…';animation:ellipsis 1s infinite;margin-left:4px;}
+  @keyframes ellipsis{0%{content:' '}33%{content:'.'}66%{content:'..'}100%{content:'...'}}
+</style>
+
+
+<style>
+  .chat-body { padding: 10px; max-height: 60vh; overflow-y: auto; }
+  .msg { display:inline-block; padding:8px 12px; border-radius:12px; margin:6px 0; max-width:85%; }
+  .msg.assistant { background:#f4f6ff; color:#1d2a5b; }
+  .msg.user { background:#e9f7ef; color:#14532d; align-self:flex-end; }
+  /* optional subtle style for the first message */
+  .msg.starter { border:1px solid #e1e6ff; }
+</style>
+
+<script>
+
+    
+document.addEventListener('DOMContentLoaded', () => {
+  // Grab elements (guard against nulls)
+  const fab   = document.getElementById('chat-toggle');
+  const panel = document.getElementById('chat-panel');
+  const closeBtn = document.getElementById('chat-close');
+  const body  = document.getElementById('chat-body');
+  const input = document.getElementById('chat-input');
+  const send  = document.getElementById('chat-send');
+
+  if (!fab || !panel || !closeBtn || !body || !input || !send) {
+    console.error('Chat widget elements not found. Ensure HTML is before </body>.');
+    return;
+  }
+
+  // next line was added
+  let greeted = false;
+  // Toggle handlers
+  fab.addEventListener('click', () => {
+    panel.classList.add('open');
+    panel.setAttribute('aria-expanded','true');
+    fab.style.display = 'none';
+
+    //next 4 lines are added
+    if (!greeted) {
+        appendMsg('system', "Welcome! I'm your AI assistant. Ask a question to get started.");
+        greeted = true;
+    }
+
+    input.focus();
+  });
+  closeBtn.addEventListener('click', () => {
+    panel.classList.remove('open');
+    panel.setAttribute('aria-expanded','false');
+    fab.style.display = 'flex';
+  });
+
+  // Basic send -> call API
+  const CHAT_API = "../webSearch/api/chat"; // your Django proxy
+  function appendMsg(role, text, loading=false){
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-msg';
+    const b = document.createElement('div');
+    //b.className = 'chat-bubble ' + (role==='user'?'user':'assistant') + (loading?' loading':'');
+    // added new lines
+    const roleClass = (['user','assistant','system'].includes(role) ? role : 'assistant');
+    b.className = 'chat-bubble ' + roleClass + (loading?' loading':'');
+    
+    b.textContent = text;
+    wrap.appendChild(b);
+    body.appendChild(wrap);
+    body.scrollTop = body.scrollHeight;
+    return b;
+  }
+
+  async function sendMsg(){
+    const text = (input.value || '').trim();
+    if (!text) return;
+    appendMsg('user', text);
+    input.value = '';
+    const loader = appendMsg('assistant', 'Thinking', true);
+
+    try{
+      const resp = await fetch(CHAT_API, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','X-CSRFToken':getCookie('csrftoken')||''},
+        body: JSON.stringify({ message:text })
+      });
+      const data = await resp.json();
+      loader.textContent = (data.reply || data.answer || data.message || 'No reply');
+      loader.classList.remove('loading');
+    }catch(e){
+      loader.textContent = 'Error: ' + (e.message || 'request failed');
+      loader.classList.remove('loading');
+    }
+  }
+
+  send.addEventListener('click', sendMsg);
+  input.addEventListener('keydown', (e)=>{ if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendMsg(); } });
+
+  // CSRF helper for Django
+  function getCookie(name){
+    let cookieValue=null;
+    if (document.cookie && document.cookie!==''){
+      for (const c of document.cookie.split(';')){
+        const cookie=c.trim();
+        if (cookie.startsWith(name+'=')){
+          cookieValue=decodeURIComponent(cookie.substring(name.length+1)); break;
+        }
+      }
+    }
+    return cookieValue;
+  }
+});
+</script>
+
+
 {% csrf_token %}
 
 <script type="text/javascript" src="{% static 'js/jquery/jquery.min.js' %}"></script>
@@ -615,6 +966,9 @@
 <script src="{% static 'js/pcoded.min.js' %}"></script>
 <script src="{% static 'js/vartical-demo.js' %}"></script>
 <script src="{% static 'js/jquery.mCustomScrollbar.concat.min.js' %}"></script>
+
+
+
 <script>
 //---------------------------------------------------------------------
 function clearSearchBoxes(){
@@ -763,6 +1117,8 @@ function modifyBasket(operation,type, title, url, id){
   });
 }
 
+
+
 function modifyCart(data) {
   if(data['operation']=='add'){
       var ul = document.getElementById("MyCart");
@@ -772,13 +1128,13 @@ function modifyCart(data) {
         icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-world"></i>';
       }
       else if(data['type']=='Datasets'){
-        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-ruler-pencil"></i>';
+        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-bar-chart"></i>';
       }
       else if(data['type']=='WebAPIs'){
         icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-control-shuffle"></i>';
       }
       else if(data['type']=='Notebooks'){
-        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-package"></i>';
+        icon='<i style="font-size:10pt; font-weight: bold; padding-right:5px;" class="ti-desktop"></i>';
       }
       li.innerHTML= '<div class="media">'+
                         icon+

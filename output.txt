@@ -1,0 +1,94 @@
+Welcome to the Terminal Chat Application. Type your query or 'exit' to quit.
+You: Find me climate datasets
+Extracting keywords from your query...
+Extracted Keywords: "Climate", "Datasets"
+Calling the API with extracted keywords...
+API call SUCCESS
+Generating a summary of the API response...
+Response Summary: The API response returned a total of 890 climate-related Dataset projects, listed across 10 pages, based on the search query for "Climate Datasets". The 10 projects given in the response are as follows:
+
+1. SantanderMetGroup/ATLAS: This project has 86 stars and 104 forks. It provides datasets code and a virtual workspace for the Climate Change ATLAS. [Link](https://github.com/SantanderMetGroup/ATLAS)
+
+2. OpenDataLanka/Datasets: This project has 5 stars and 1 fork. It doesn't have a specific description provided. [Link](https://github.com/OpenDataLanka/Datasets)
+
+3. ncbi/datasets: This project has 381 stars and 45 forks. It's a new resource that lets users easily gather data from across NCBI databases. [Link](https://github.com/ncbi/datasets)
+
+4. Alexander0013/DataSets: This project has no stars and forks. It's created for Data Glacier HW2 G2M insight. [Link](https://github.com/Alexander0013/DataSets)
+
+5. hephaex/DataSets: This project has 11 stars and 3 forks. It contains various data sets for Data Science, Machine Learning, and Artificial Intelligence. [Link](https://github.com/hephaex/DataSets)
+
+6. abhijitpaul0212/DataSets: This project has 2 stars and 1 fork. It hosts all major datasets required in Data Science. [Link](https://github.com/abhijitpaul0212/DataSets)
+
+7. unsplash/datasets: This project has 2477 stars and 124 forks. It provides 5,400,000 Unsplash images made available for research and machine learning. [Link](https://github.com/unsplash/datasets)
+
+8. Inria-Chile/awesome-ocean-ai-data: This project has 2 stars and 2 forks. It has a curated collection of datasets and datasources related to the ocean, marine biology, and climate change. [Link](https://github.com/Inria-Chile/awesome-ocean-ai-data)
+
+9. mwalmsley/galaxy-datasets: This project has 35 stars and 4 forks. It has ML-friendly datasets of galaxy images and labels. [Link](https://github.com/mwalmsley/galaxy-datasets)
+
+10. WildlifeDatasets/wildlife-datasets: This project has 83 stars and 8 forks. It's an open-source toolkit for animal reidentification. [Link](https://github.com/WildlifeDatasets/wildlife-datasets)
+
+All projects use Jupyter Notebook as their primary language.
+Full API Response: {'facets': [], 'results': [{'id': 'SantanderMetGroup%2FATLAS', 'name': 'SantanderMetGroup/ATLAS', 'stargazers_count': 86, 'forks_count': 104, 'description': 'Datasets code and virtual workspace for the Climate Change ATLAS', 'size': 2977603, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/SantanderMetGroup/ATLAS', 'git_url': 'https://github.com/SantanderMetGroup/ATLAS.git', 'query': 'Land Cover language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'OpenDataLanka%2FDatasets', 'name': 'OpenDataLanka/Datasets', 'stargazers_count': 5, 'forks_count': 1, 'description': None, 'size': 20, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/OpenDataLanka/Datasets', 'git_url': 'https://github.com/OpenDataLanka/Datasets.git', 'query': 'lai language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'ncbi%2Fdatasets', 'name': 'ncbi/datasets', 'stargazers_count': 381, 'forks_count': 45, 'description': 'NCBI Datasets is a new resource that lets you easily gather data from across NCBI databases', 'size': 21152, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/ncbi/datasets', 'git_url': 'https://github.com/ncbi/datasets.git', 'query': 'active language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'Alexander0013%2FDataSets', 'name': 'Alexander0013/DataSets', 'stargazers_count': 0, 'forks_count': 0, 'description': 'Data Glacier HW2 G2M insight', 'size': 13143, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/Alexander0013/DataSets', 'git_url': 'https://github.com/Alexander0013/DataSets.git', 'query': 'Glaciers language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'hephaex%2FDataSets', 'name': 'hephaex/DataSets', 'stargazers_count': 11, 'forks_count': 3, 'description': 'A Various Data Sets for Data Science Machine Learning and Artificial Intelligence', 'size': 27746, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/hephaex/DataSets', 'git_url': 'https://github.com/hephaex/DataSets.git', 'query': 'Community composition language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'abhijitpaul0212%2FDataSets', 'name': 'abhijitpaul0212/DataSets', 'stargazers_count': 2, 'forks_count': 1, 'description': 'All major datasets required in Data Science', 'size': 85231, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/abhijitpaul0212/DataSets', 'git_url': 'https://github.com/abhijitpaul0212/DataSets.git', 'query': 'Sea Ice language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'unsplash%2Fdatasets', 'name': 'unsplash/datasets', 'stargazers_count': 2477, 'forks_count': 124, 'description': '  5400000 Unsplash images made available for research and machine learning', 'size': 67, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/unsplash/datasets', 'git_url': 'https://github.com/unsplash/datasets.git', 'query': 'environment language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'Inria-Chile%2Fawesome-ocean-ai-data', 'name': 'Inria-Chile/awesome-ocean-ai-data', 'stargazers_count': 2, 'forks_count': 2, 'description': 'A curated collection of datasets and datasources related to the ocean marine biology and climate change', 'size': 474, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/Inria-Chile/awesome-ocean-ai-data', 'git_url': 'https://github.com/Inria-Chile/awesome-ocean-ai-data.git', 'query': 'Phytoplankton language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'mwalmsley%2Fgalaxy-datasets', 'name': 'mwalmsley/galaxy-datasets', 'stargazers_count': 35, 'forks_count': 4, 'description': 'MLfriendly datasets of galaxy images and labels', 'size': 596, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/mwalmsley/galaxy-datasets', 'git_url': 'https://github.com/mwalmsley/galaxy-datasets.git', 'query': 'Lightning language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'WildlifeDatasets%2Fwildlife-datasets', 'name': 'WildlifeDatasets/wildlife-datasets', 'stargazers_count': 83, 'forks_count': 8, 'description': 'WildlifeDatasets An opensource toolkit for animal reidentification', 'size': 228991, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/WildlifeDatasets/wildlife-datasets', 'git_url': 'https://github.com/WildlifeDatasets/wildlife-datasets.git', 'query': 'sea language:jupyter-notebook in:readme in:description in:topics'}], 'NumberOfHits': 890, 'page_range': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'cur_page': 1.0, 'searchTerm': '"Climate", "Datasets"', 'functionList': '', 'suggestedSearchTerm': '', 'base_path': 'search'}
+You: Fire and sea related datasets
+Extracting keywords from your query...
+Extracted Keywords: Fire, Sea
+Calling the API with extracted keywords...
+API call SUCCESS
+Generating a summary of the API response...
+Response Summary: The API response has returned a list of projects related to the query for 'Fire and Sea related datasets'. There were 439 results in total. The data returned is for the first page. Here are the first 10 results:
+
+- feiyutalk/happy-exercises: This repository has 54 stars and 49 forks and it is described as 'fire'. The size of the repository is 36908.
+
+- CityofPittsburgh/fire_risk_analysis: This repository has 24 stars and 16 forks and it is about modeling structure fire risk to inform fire inspections.
+
+- waterhackweek/whw2020_firewater: This repository has 4 stars and 8 forks and the description says 'Fire and Water'.
+
+- ashishrana1501/Forest-Fire-Prediction: With 14 stars and 7 forks, this repository predicts Algerian Forest Fires.
+
+- dair-ai/ML-Notebooks: This repository, with a very high 3295 stars and 519 forks, contains fire machine learning notebooks.
+
+- Pinnacle55/landsatAFD: This repository deals with Landsat Active Fire Detection, but it doesn't have any stars or forks yet.
+
+- agurvich/FIRE_studio: This repository has 14 stars and 8 forks and it is about making utilities for Fire simulations.
+
+- alvarobartt/serving-pytorch-models: This repository has 101 stars and 15 forks and the description says 'Serving PyTorch models with TorchServe fire'.
+
+- edigley/farsite-characterization: This repository has one star and no forks and it is about characterizing the Farsite fire spread simulator model.
+
+- sharm636/KGMLPrescribedFires: This repository has one star and one fork, and it's about KnowledgeGuided ML Modeling for Prescribed Fire Modeling.
+
+All the listed projects are implemented in Jupyter Notebook.
+
+The response also contains pagination information showing the current page is 1 and the range of pages is from 1 to 10.
+Full API Response: {'facets': [], 'results': [{'id': 'feiyutalk%2Fhappy-exercises', 'name': 'feiyutalk/happy-exercises', 'stargazers_count': 54, 'forks_count': 49, 'description': 'fire', 'size': 36908, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/feiyutalk/happy-exercises', 'git_url': 'https://github.com/feiyutalk/happy-exercises.git', 'query': 'Fire language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'CityofPittsburgh%2Ffire_risk_analysis', 'name': 'CityofPittsburgh/fire_risk_analysis', 'stargazers_count': 24, 'forks_count': 16, 'description': 'Modeling structure fire risk to inform fire inspections', 'size': 173, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/CityofPittsburgh/fire_risk_analysis', 'git_url': 'https://github.com/CityofPittsburgh/fire_risk_analysis.git', 'query': 'Fire language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'waterhackweek%2Fwhw2020_firewater', 'name': 'waterhackweek/whw2020_firewater', 'stargazers_count': 4, 'forks_count': 8, 'description': 'Fire and Water', 'size': 152723, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/waterhackweek/whw2020_firewater', 'git_url': 'https://github.com/waterhackweek/whw2020_firewater.git', 'query': 'Ecosystem distribution language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'ashishrana1501%2FForest-Fire-Prediction', 'name': 'ashishrana1501/Forest-Fire-Prediction', 'stargazers_count': 14, 'forks_count': 7, 'description': 'Algerian Forest Fire Prediction', 'size': 4206, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/ashishrana1501/Forest-Fire-Prediction', 'git_url': 'https://github.com/ashishrana1501/Forest-Fire-Prediction.git', 'query': 'moisture language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'dair-ai%2FML-Notebooks', 'name': 'dair-ai/ML-Notebooks', 'stargazers_count': 3295, 'forks_count': 519, 'description': 'fire Machine Learning Notebooks', 'size': 1806, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/dair-ai/ML-Notebooks', 'git_url': 'https://github.com/dair-ai/ML-Notebooks.git', 'query': 'Fire language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'Pinnacle55%2FlandsatAFD', 'name': 'Pinnacle55/landsatAFD', 'stargazers_count': 0, 'forks_count': 0, 'description': 'Landsat Active Fire Detection', 'size': 41321, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/Pinnacle55/landsatAFD', 'git_url': 'https://github.com/Pinnacle55/landsatAFD.git', 'query': 'anthropogenic language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'agurvich%2FFIRE_studio', 'name': 'agurvich/FIRE_studio', 'stargazers_count': 14, 'forks_count': 8, 'description': 'Movie Making Utilities for FIRE simulations', 'size': 93616, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/agurvich/FIRE_studio', 'git_url': 'https://github.com/agurvich/FIRE_studio.git', 'query': 'gas language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'alvarobartt%2Fserving-pytorch-models', 'name': 'alvarobartt/serving-pytorch-models', 'stargazers_count': 101, 'forks_count': 15, 'description': 'Serving PyTorch models with TorchServe fire', 'size': 207198, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/alvarobartt/serving-pytorch-models', 'git_url': 'https://github.com/alvarobartt/serving-pytorch-models.git', 'query': 'Fire language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'edigley%2Ffarsite-characterization', 'name': 'edigley/farsite-characterization', 'stargazers_count': 1, 'forks_count': 0, 'description': 'Characterization of Farsite fire spread simulator model', 'size': 77, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/edigley/farsite-characterization', 'git_url': 'https://github.com/edigley/farsite-characterization.git', 'query': 'canopy language:jupyter-notebook in:readme in:description in:topics'}, {'id': 'sharm636%2FKGMLPrescribedFires', 'name': 'sharm636/KGMLPrescribedFires', 'stargazers_count': 1, 'forks_count': 1, 'description': 'KnowledgeGuided ML Modeling for Prescribed Fire Modeling', 'size': 2283, 'language': 'Jupyter Notebook', 'html_url': 'https://github.com/sharm636/KGMLPrescribedFires', 'git_url': 'https://github.com/sharm636/KGMLPrescribedFires.git', 'query': 'Wind speed and direction language:jupyter-notebook in:readme in:description in:topics'}], 'NumberOfHits': 439, 'page_range': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 'cur_page': 1.0, 'searchTerm': 'Fire, Sea', 'functionList': '', 'suggestedSearchTerm': '', 'base_path': 'search'}
+You: Fire and sea related datasets with links
+
+You: Sea datasets with links. Write a good summary of the results retrienved
+Extracting keywords from your query...
+Extracted Keywords: Sea datasets, Summary
+Calling the API with extracted keywords...
+API call SUCCESS
+Generating a summary of the API response...
+Response Summary: The API has returned a total of 766 hits based on the search term 'Sea datasets'. The top 10 results include repositories primarily coded in Jupyter Notebook. Here's the summary:
+
+1. Repository "SEACrowd/seacrowd-experiments" has 9 stars and 5 forks. It is an experiment repo for datasets in SEA languages SEA regions or SEA cultures. [Link](https://github.com/SEACrowd/seacrowd-experiments)
+
+2. Repository "JohnMclean-dev/SeaIceDetectionSAR_CAA" has 1 star. It's for sea ice detection and summary statistics for SAR backscatter utilized for MES research. [Link](https://github.com/JohnMclean-dev/SeaIceDetectionSAR_CAA)
+
+3. Repository "MiaVanderwilt/SENSE_Sea_Ice_Practical" has 1 star. It contains files and datasets for the 2023 SENSE Sea Ice Practical. [Link](https://github.com/MiaVanderwilt/SENSE_Sea_Ice_Practical)
+
+4. Repository "ritwik1111/MHW" has 1 star. It contains programs to detect Marine Heatwaves MHW in Sea Surface Temperature datasets. [Link](https://github.com/ritwik1111/MHW)
+
+5. Repository "jssprz/video_captioning_datasets" has 117 stars and 12 forks. It provides a summary about Video-to-Text datasets. [Link](https://github.com/jssprz/video_captioning_datasets)
+
+6. Repository "DylanCope/IPCV-Summary" has 2 stars. It contains summary and implementations of the content of the University of Bristol Image Processing and Computer Vision course. [Link](https://github.com/DylanCope/IPCV-Summary)
+
+7. Repository "kalperen/MachineLearningGuide" has 30 stars and 8 forks. It is a summary of Machine Learning Concepts. [Link](https://github.com/kalperen/MachineLearningGuide)
+
+8. Repository "OpenDataLanka/Datasets" has 5 stars and 1 fork. However, no description was provided. [Link](https://github.com/OpenDataLanka/Datasets)
+
+9. Repository "ncbi/datasets" has 381 stars and 45 forks. It's a NCBI resource that lets you easily gather data from across NCBI databases. [Link](https://github.com/ncbi/datasets)
+
+10. Repository "Alexander0013/DataSets" has no stars or forks. It's a Data Glacier HW2 G2M insight. [Link](https://github.com/Alexander0013/DataSets)
+
+It's currently on page 1 out of a total of 10 pages of results.
