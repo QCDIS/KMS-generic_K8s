@@ -18,7 +18,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = "Y50YaVPJq_JY7By8VdtB7EUBiF4GM1z972l2nH1y9LdLOmVxRu0dAVPglApzX-juvj8"
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = (os.getenv('DEBUG', 'False').lower() == 'true')
-
+DEBUG = True
 #ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,145.100.135.113').split(',')
 ALLOWED_HOSTS = ['*']
 # CSRF_TRUSTED_ORIGINS = os.getenv(
