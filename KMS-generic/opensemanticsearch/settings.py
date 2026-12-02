@@ -27,7 +27,9 @@ ALLOWED_HOSTS = ['*']
 CSRF_TRUSTED_ORIGINS = os.getenv(
     'CSRF_TRUSTED_ORIGINS', 'http://127.0.0.1,http://localhost,https://search.staging.envri.eu,https://search-envri.qcdis.org,https://search.envri.eu').split(',')
 
-
+# opensemanticsearch/settings.py, near where DEBUG is defined
+if DEBUG:
+    os.environ.setdefault("OAUTHLIB_INSECURE_TRANSPORT", "1")
 # Application definition
 
 INSTALLED_APPS = (
@@ -166,3 +168,37 @@ SESSION_ENGINE = "django.contrib.sessions.backends.cached_db"
 
 # Cookie Based, Browser Clearing Will lose it.
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+
+
+# -----------------------------------------------------------------------------
+# AAI / ENVRI-ID authentication (OpenID Connect via the ENVRI RCIAM / Keycloak
+# federation, https://login.staging.envri.eu/federation)
+# -----------------------------------------------------------------------------
+AAI_ENVRI_ID_ENABLED = os.getenv('AAI_ENVRI_ID_ENABLED', 'True').lower() == 'true'
+
+AAI_ISSUER = os.getenv(
+    'AAI_ISSUER', 'https://login.staging.envri.eu/auth/realms/envri')
+
+AAI_AUTHORIZATION_URL = os.getenv(
+    'AAI_AUTHORIZATION_URL', AAI_ISSUER + '/protocol/openid-connect/auth')
+AAI_TOKEN_URL = os.getenv(
+    'AAI_TOKEN_URL', AAI_ISSUER + '/protocol/openid-connect/token')
+AAI_USERINFO_URL = os.getenv(
+    'AAI_USERINFO_URL', AAI_ISSUER + '/protocol/openid-connect/userinfo')
+AAI_LOGOUT_URL = os.getenv(
+    'AAI_LOGOUT_URL', AAI_ISSUER + '/protocol/openid-connect/logout')
+
+AAI_CLIENT_ID = os.getenv('AAI_CLIENT_ID', '36742365-3340-4fba-80b9-efe9ac2e4241')
+AAI_CLIENT_SECRET = os.getenv('AAI_CLIENT_SECRET', '01WrWH4MXy78fe2LrXZOUb7mW6S_CutNn6HjbRpgYomWDPn2ha5kcxkeKbhj74p_AeoHc8QyXXz92rnWnHLthtN')
+
+AAI_REDIRECT_URI = os.getenv(
+    'AAI_REDIRECT_URI',
+    'https://search-envri.qcdis.org/search/accounts/aai/callback/')
+AAI_POST_LOGOUT_REDIRECT_URI = os.getenv(
+    'AAI_POST_LOGOUT_REDIRECT_URI', 'https://search-envri.qcdis.org/search/')
+
+AAI_SCOPES = os.getenv(
+    'AAI_SCOPES', 'openid profile email voperson_id entitlements'
+).split()
+
+AAI_PKCE_METHOD = os.getenv('AAI_PKCE_METHOD', 'S256')

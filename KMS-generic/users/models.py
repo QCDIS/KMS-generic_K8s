@@ -51,5 +51,10 @@ class UserProfile(models.Model):
     is_RI = models.BooleanField(default=False)
     #request_date = models.DateField(default=datetime.date.today)
 
+    # New added contents for AAI
+    envri_sub = models.CharField(max_length=255, blank=True, default="")
+    voperson_id = models.CharField(max_length=255, blank=True, default="")
+    idp_name = models.CharField(max_length=255, blank=True, default="")
+
     def __str__(self):
         return f"Profile of the user {self.user_name} from {self.RI_name} with the role {self.role}"
