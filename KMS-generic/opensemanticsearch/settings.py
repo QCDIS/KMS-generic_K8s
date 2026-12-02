@@ -14,18 +14,26 @@ import os
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # SECURITY WARNING: keep the secret key used in production secret!
-#SECRET_KEY = os.environ['SECRET_KEY']
-SECRET_KEY = "Y50YaVPJq_JY7By8VdtB7EUBiF4GM1z972l2nH1y9LdLOmVxRu0dAVPglApzX-juvj8"
+# The previous hardcoded value here was committed to a public repo and must
+# be treated as compromised -- rotate it (generate a new SECRET_KEY) and set
+# it via the SECRET_KEY env var in every environment. This fallback is only
+# for quick local runs and is intentionally obviously-not-for-production.
+SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-local-dev-only-change-me')
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = (os.getenv('DEBUG', 'False').lower() == 'true')
-DEBUG = True
-#ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,145.100.135.113').split(',')
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '127.0.0.1,localhost,145.100.135.113,search.envri.eu,search.staging.envri.eu').split(',')
 # CSRF_TRUSTED_ORIGINS = os.getenv(
 #     'CSRF_TRUSTED_ORIGINS', 'http://127.0.0.1,http://localhost').split(',')
 
 CSRF_TRUSTED_ORIGINS = os.getenv(
     'CSRF_TRUSTED_ORIGINS', 'http://127.0.0.1,http://localhost,https://search.staging.envri.eu,https://search-envri.qcdis.org,https://search.envri.eu').split(',')
+
+# TLS terminates at the ingress (cert-manager/nginx), not at this pod, so
+# Django needs to trust the forwarded scheme to know a request was really
+# HTTPS (affects request.is_secure(), build_absolute_uri(), and the AAI
+# OAuth callback's redirect_uri construction).
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 
 # opensemanticsearch/settings.py, near where DEBUG is defined
 if DEBUG:
@@ -135,7 +143,7 @@ USE_TZ = True
 
 
 base_path = "search"
-#Original 
+#Original
 STATIC_URL = base_path + '/static/'
 
 # Updated suggested by Miguel
@@ -188,14 +196,15 @@ AAI_USERINFO_URL = os.getenv(
 AAI_LOGOUT_URL = os.getenv(
     'AAI_LOGOUT_URL', AAI_ISSUER + '/protocol/openid-connect/logout')
 
-AAI_CLIENT_ID = os.getenv('AAI_CLIENT_ID', '36742365-3340-4fba-80b9-efe9ac2e4241')
-AAI_CLIENT_SECRET = os.getenv('AAI_CLIENT_SECRET', '01WrWH4MXy78fe2LrXZOUb7mW6S_CutNn6HjbRpgYomWDPn2ha5kcxkeKbhj74p_AeoHc8QyXXz92rnWnHLthtN')
+
+AAI_CLIENT_ID = os.getenv('AAI_CLIENT_ID', '')
+AAI_CLIENT_SECRET = os.getenv('AAI_CLIENT_SECRET', '')
 
 AAI_REDIRECT_URI = os.getenv(
     'AAI_REDIRECT_URI',
-    'https://search-envri.qcdis.org/search/accounts/aai/callback/')
+    'https://search.staging.envri.eu/search/accounts/aai/callback/')
 AAI_POST_LOGOUT_REDIRECT_URI = os.getenv(
-    'AAI_POST_LOGOUT_REDIRECT_URI', 'https://search-envri.qcdis.org/search/')
+    'AAI_POST_LOGOUT_REDIRECT_URI', 'https://search.staging.envri.eu/search/')
 
 AAI_SCOPES = os.getenv(
     'AAI_SCOPES', 'openid profile email voperson_id entitlements'
